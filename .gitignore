@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+chroma_db/
+workspace/
+logs/
+*.pyc
+.DS_Store
+.vscode/
+state/
