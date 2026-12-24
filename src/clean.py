@@ -1,17 +1,3 @@
-"""
-Cleaner (backlog item 4): free disk used by clones, indexes, logs and the fix cache.
-
-Safe by default: without --yes it is a DRY RUN that only shows what would go.
-
-  TTL rule  --older-than D : anything not used for D days
-  LRU rule  --max-size MB  : if clones + indexes + run logs exceed MB, delete least-recently-used first
-  Always    : fix-cache entries past their TTL
-  Targeted  --fix-issue OWNER/REPO#N : every cached fix for one issue (e.g. a wrong answer)
-
-Run:  python -m src.clean [--targets repos,chroma,logs,fixes] [--older-than DAYS] [--max-size MB] [--yes]
-      python -m src.clean --fix-issue Ayush-3010/Weather-App#2 [--yes]
-"""
-
 from __future__ import annotations
 
 import argparse

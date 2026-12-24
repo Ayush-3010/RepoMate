@@ -1,16 +1,3 @@
-"""
-Chat follow-ups (Step 5).
-
-Each question is a fresh request that must fit in the context window:
-
-  PINNED   system rules + issue + the original fix suggestion   (always sent)
-  MEMORY   recent turns word for word (questions + answers only, no code)
-  SUMMARY  rolling summary of older turns (when memory overflowed)
-  CODE     chunks for THIS question first, then recently used ones (LRU), until the budget is full
-  QUESTION the new question
-  + reserve for the answer
-"""
-
 from __future__ import annotations
 
 import time

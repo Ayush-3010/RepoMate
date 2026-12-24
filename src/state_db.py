@@ -1,13 +1,3 @@
-"""
-Small SQLite database for state that must survive between runs:
-
-  fix_cache       cached fix suggestions               (backlog item 3)
-  cache_stats     hit / miss counters per cache        (item 3, hit ratio)
-  resource_usage  last time each clone / index was used (item 4, LRU eviction)
-
-SQLite = a full SQL database in one file, built into Python, no server.
-"""
-
 from __future__ import annotations
 
 import sqlite3

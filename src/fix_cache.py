@@ -1,14 +1,3 @@
-"""
-Fix-suggestion cache (backlog item 3), stored in SQLite (src/state_db.py).
-
-Key = sha256(repo, issue number, issue updated_at, commit sha, model, prompt version)
-  -> if ANY input changes, the key changes, so a stale answer is never served
-     (content-addressed key: invalidation for free).
-TTL   : entries older than FIX_CACHE_TTL_DAYS are treated as misses and deleted (lazy expiry).
-LRU   : only the FIX_CACHE_MAX_ENTRIES most recently used entries are kept.
-Stats : hits / misses persisted, so the hit ratio covers all runs.
-"""
-
 from __future__ import annotations
 
 import hashlib

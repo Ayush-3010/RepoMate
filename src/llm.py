@@ -1,9 +1,3 @@
-"""
-LLM providers behind one interface (Ollama now; hosted later via LLM_PROVIDER).
-
-The agent only calls  llm.stream_chat(messages)  and reads  llm.last_stats.
-"""
-
 from __future__ import annotations
 
 import time

@@ -1,10 +1,3 @@
-"""
-Resilience patterns shared by every outbound call (embeddings, LLM, ...).
-
-- call_with_retry: retries with exponential backoff + full jitter
-- CircuitBreaker:  stop calling a dependency that keeps failing
-"""
-
 from __future__ import annotations
 
 import json

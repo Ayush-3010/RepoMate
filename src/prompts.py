@@ -1,10 +1,3 @@
-"""
-Prompt construction for fix suggestions, with a token budget.
-
-Context window = prompt + answer. We reserve room for the answer, then fill
-the rest with: system rules -> issue (capped) -> code chunks (best first).
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass

@@ -1,15 +1,3 @@
-"""
-GitHub client for RepoMate.
-
-Responsibility: talk to the GitHub API and return plain Python data.
-Every call goes through resilience.call_with_retry (one retry layer: PyGithub's
-own retries are switched off to avoid retry amplification).
-
-CLI (manual testing):
-  python -m src.github_client owner/repo 12                       # show one issue
-  python -m src.github_client owner/repo --list [--label bug] [--limit 20]
-"""
-
 from __future__ import annotations
 
 import argparse

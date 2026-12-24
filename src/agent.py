@@ -1,12 +1,3 @@
-"""
-Agent: issue -> fresh code + index -> (fix cache) -> hybrid retrieval -> LLM fix suggestion
-       -> symptom check (one corrected retry) -> cache -> chat.
-
-Read-only: it never edits files and never creates a PR.
-
-Run:  python -m src.agent <owner/repo> <issue_number> [--top-k 5] [--no-cache] [--no-chat]
-"""
-
 from __future__ import annotations
 
 import argparse

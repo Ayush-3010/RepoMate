@@ -1,13 +1,3 @@
-"""
-Retriever (Step 3): hybrid search over an indexed repo. No LLM yet.
-
-  vector search  (meaning)      : embed query -> nearest chunks in Chroma
-  keyword search (exact tokens) : scan cloned files for identifiers/phrases
-  hybrid merge                  : Reciprocal Rank Fusion + dedupe by file+lines
-
-Run:  python -m src.retriever <owner/repo | local path> "query" [--top-k 5] [--mode hybrid]
-"""
-
 from __future__ import annotations
 
 import argparse

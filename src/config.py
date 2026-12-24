@@ -1,11 +1,3 @@
-"""
-Central configuration for RepoMate.
-
-Every tunable value is read here, once, from environment variables (.env).
-Other modules receive a Settings object instead of calling os.getenv
-themselves, so swapping a model or provider is a config change only.
-"""
-
 from __future__ import annotations
 
 import os

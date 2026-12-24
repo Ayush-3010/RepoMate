@@ -1,10 +1,3 @@
-"""
-Embedding providers behind one interface.
-
-The rest of RepoMate depends only on the Embedder protocol. Adding a hosted
-provider later = write a new class + register it in get_embedder().
-"""
-
 from __future__ import annotations
 
 from typing import Protocol

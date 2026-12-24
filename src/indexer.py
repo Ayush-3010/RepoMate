@@ -1,12 +1,3 @@
-"""
-Repo indexer (Step 2).
-
-Pipeline:  resolve repo -> walk files -> filter -> hash (cache check)
-           -> chunk -> embed (batched) -> upsert into Chroma
-
-Run:  python -m src.indexer <local-path | owner/repo | github URL> [--reset]
-"""
-
 from __future__ import annotations
 
 import argparse

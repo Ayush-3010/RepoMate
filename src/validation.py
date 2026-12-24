@@ -1,15 +1,3 @@
-"""
-Output validation for fix suggestions. It runs BEFORE an answer is cached, so a
-wrong answer is never stored and then served again on every run (cache poisoning).
-
-1. check_line_refs      every `path:line` the answer cites exists in the repo.
-2. check_symptom_focus  the code the fix changes is about the symptom in the issue
-                        TITLE ("temperature"), not about some other, more obvious bug.
-
-Both checks are plain code, not another LLM call: fast, free, testable, and they
-give the same verdict every time.
-"""
-
 from __future__ import annotations
 
 import re

@@ -1,14 +1,3 @@
-"""
-Observability: run IDs, structured (JSON) logs, and simple metrics.
-
-- run ID (trace ID): a short random ID created once per command run. Every
-  log line carries it, so you can pull out everything one run did with
-  e.g.  Select-String <run_id> logs\\repomate.jsonl
-- structured logs: each line is a JSON object ({"event": ..., "path": ...})
-  instead of free text, so it can be filtered and parsed by tools later.
-- metrics: named counters and timers, logged as one summary event.
-"""
-
 from __future__ import annotations
 
 import contextvars

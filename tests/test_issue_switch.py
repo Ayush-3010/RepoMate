@@ -1,17 +1,3 @@
-"""
-Regression tests for "issue 2 got issue 1's fix" (two bugs in one file).
-
-The fixture repo mirrors Ayush-3010/Weather-App: one script.js with TWO bugs
-  fetchWeatherData   uses `cityy`        -> issue 1 "City not found error for every valid city"
-  displayWeatherData shows main.temp_min -> issue 2 "Temperature shown is lower than actual temperature"
-
-FakeLLM behaves like qwen2.5-coder:7b did on the real repo: asked about issue 2,
-it first "fixes" the more obvious cityy bug, and fixes temp_min only after the
-correction message. Everything runs offline: GitHub, git, Chroma and Ollama are faked.
-
-Run:  python -m unittest tests.test_issue_switch -v
-"""
-
 from __future__ import annotations
 
 import dataclasses
