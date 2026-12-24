@@ -39,23 +39,19 @@ It indexes the repository, searches it with hybrid (semantic + keyword) search, 
 ## 🏗️ Architecture
 
 ```mermaid
-flowchart TD
-    ISSUE(["GitHub issue"]) --> GH["github_client<br/>fetch via GitHub API"]
-    GH --> IDX["indexer<br/>clone or pull, chunk by function"]
-    IDX --> EMB["embeddings<br/>nomic-embed-text via Ollama"]
-    EMB --> VDB[("Chroma<br/>vectors")]
-    IDX -->|commit sha| HIT{"fix cache hit?"}
-    DB[("SQLite<br/>fix cache")] -.->|lookup| HIT
-    HIT -->|yes| OUT["fix suggestion"]
-    HIT -->|no| RET["retriever<br/>vector + keyword, fused with RRF"]
+flowchart LR
+    ISSUE(["GitHub issue"]) --> GH["github_client"]
+    GH --> IDX["indexer<br/>chunk + embed"]
+    IDX --> VDB[("Chroma")]
+    IDX --> HIT{"SQLite<br/>fix cache hit?"}
+    HIT -->|yes| OUT["fix suggestion<br/>+ chat"]
+    HIT -->|no| RET["retriever<br/>vector + keyword, RRF"]
     VDB --> RET
-    RET --> LLM["llm (provider abstraction)<br/>qwen2.5-coder:7b via Ollama"]
-    LLM --> VAL{"validation<br/>fix matches the symptom?"}
-    VAL -->|no, retry once| LLM
-    VAL -->|yes, cache it| DB
-    VAL --> OUT
-    OUT --> CHAT["chat<br/>follow-ups, /issue N"]
-    CHAT -->|each question| RET
+    RET --> LLM["llm<br/>qwen2.5-coder via Ollama"]
+    LLM --> VAL{"validation"}
+    VAL -->|retry once| LLM
+    VAL -->|shown, cached if passed| OUT
+    OUT -->|follow-up questions| RET
 ```
 
 1. **Fetch** – `github_client` reads the issue.
