@@ -188,27 +188,6 @@ Created at runtime (git-ignored): `workspace/repos/` (clones), `chroma_db/` (vec
 
 ---
 
-## 🔒 Security
-
-- The GitHub token is read-only and lives only in `.env` (git-ignored).  
-- Issue text is treated as untrusted data, to resist prompt injection.  
-- Read-only in V1: no file edits, no pushes, no auto-merge.  
-- Future pull requests will be drafts, opened only after your approval.  
-
----
-
-## 🗺️ Roadmap
-
-- Apply the suggested patch on a separate branch  
-- Run tests in a sandbox before and after the fix  
-- Open a draft PR only after approval  
-- Job queue + GitHub webhooks  
-- Evaluation set to measure fix accuracy  
-- Hosted models (Gemini / Groq) via config  
-- Web UI  
-
----
-
 ## 🤝 Contributing
 
 Contributions are welcome! Open issues or PRs anytime.
