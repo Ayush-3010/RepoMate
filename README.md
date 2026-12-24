@@ -93,7 +93,6 @@ flowchart LR
 - **Idempotent upserts** – deterministic chunk IDs, so re-runs (even after a crash) never duplicate data.  
 - **Retries, timeouts & circuit breaker** – exponential backoff with jitter around GitHub and Ollama calls; fail fast when a service keeps failing.  
 - **Rate-limit aware** – honors GitHub `Retry-After` and rate-limit reset headers.  
-- **Polyglot persistence** – Chroma for vectors, SQLite for cache and stats, files for clones and logs.  
 - **Observability** – every log line carries a run ID; metrics and token usage are recorded per run.  
 
 ---
