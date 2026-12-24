@@ -163,8 +163,6 @@ python -m src.retriever username/repo "your search query"
 # Free disk space (dry run first; add --yes to delete)
 python -m src.clean --older-than 7
 
-# Run the tests
-python -m unittest tests.test_issue_switch -v
 ```
 
 **Chat commands:** `/issues` list open issues · `/issue N` switch issue · `/chunks` show code in context · `/clear` reset the chat · `/exit` quit
