@@ -104,7 +104,6 @@ flowchart LR
 - Python 3.12+  
 - Git  
 - [Ollama](https://ollama.com)  
-- 16 GB RAM recommended (runs on CPU, no GPU needed)  
 
 ### **Clone the Repository**
 ```bash
@@ -162,8 +161,6 @@ python -m src.clean --older-than 7
 ```
 
 **Chat commands:** `/issues` list open issues · `/issue N` switch issue · `/chunks` show code in context · `/clear` reset the chat · `/exit` quit
-
-⏱️ On a CPU-only laptop a fix takes about 2–4 minutes; cached fixes return in seconds.
 
 ---
 
